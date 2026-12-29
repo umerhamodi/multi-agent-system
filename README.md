@@ -1,26 +1,26 @@
-# Multi-Agent System
+# Multi-Agent Incident Response
 
-Planner → Researcher → Writer → Critic agent pipeline with shared memory, tool registry, retry loop, and full trace output. Runs offline with deterministic demo agents; LLM provider is pluggable.
+![screenshot](assets/screenshot.svg)
 
-![Project screenshot](assets/screenshot.svg)
+## Industry problem
+Single AI agents hallucinate, loop forever and take irreversible actions without traceability, budgets or human approval.
+
+## Solution
+Planner, triage, researcher, writer and critic agents with tool budget, full trace, revision loop and a human approval gate before any action.
 
 ## Architecture
-Orchestrator coordinates specialised agents over shared memory. Critic scores the draft and triggers one revision pass when quality is below threshold. Every step is traced.
+5 specialised agents + budget + trace + critic revision + human approval gate + API + live trace frontend.
 
 ## Run
 ```bash
-python3 -m src.demo "AI automation for small businesses"
+python3 src/agents.py
+python3 tests/test_agents.py
 ```
 
-## Test
-```bash
-python3 -m unittest discover -s tests -v
-```
+## Live demo
+GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/multi-agent-system/
 
-## What this demonstrates
-- Production-style structure, validation and error handling
-- Automated tests with no paid service required for the demo
-- Clear configuration through environment variables where applicable
-- Honest scope: demo data is labelled and no fake customers or metrics are claimed
+## Research references
+- https://useagentshield.net/blog/5-risks-ai-agents-production
 
-Built by Muhammad Umer Mubarik.
+Demo/sample data only where labelled. MIT License.

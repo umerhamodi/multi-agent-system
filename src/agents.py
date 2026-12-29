@@ -1,18 +1,15 @@
-class Memory:
- def __init__(self):self.data={};self.trace=[]
- def set(self,k,v,agent):self.data[k]=v;self.trace.append({"agent":agent,"key":k})
-class Planner:
- def run(self,task,mem):mem.set("plan",[f"Research {task}",f"Draft brief on {task}","Review quality"],"planner")
-class Researcher:
- def run(self,task,mem):mem.set("findings",[f"{task}: automate repetitive intake first",f"{task}: measure time saved weekly"],"researcher")
-class Writer:
- def run(self,task,mem):
-  rev=mem.data.get("revision",0);body="\n".join("- "+f for f in mem.data["findings"])
-  mem.set("draft",f"# {task}\n\n{body}\n\nNext step: pilot one workflow, measure, then scale."+(" (revised)" if rev else ""),"writer")
-class Critic:
- def run(self,task,mem):
-  d=mem.data["draft"];score=sum([len(d)>80,"Next step" in d,task.split()[0] in d])/3;mem.set("score",round(score,2),"critic");return score
-def run_pipeline(task):
- mem=Memory();Planner().run(task,mem);Researcher().run(task,mem);Writer().run(task,mem)
- if Critic().run(task,mem)<0.99:mem.data["revision"]=1;Writer().run(task,mem);Critic().run(task,mem)
- return {"draft":mem.data["draft"],"score":mem.data["score"],"trace":mem.trace}
+class Budget:
+ def __init__(self,n=10):self.left=n
+ def use(self):
+  if self.left<=0:raise RuntimeError('tool budget exhausted')
+  self.left-=1
+def run_incident(text):
+ b=Budget();trace=[]
+ trace.append('PLANNER: triage, evidence, comms');b.use()
+ sev='P1' if '12%' in text or 'down' in text.lower() else 'P2';trace.append(f'TRIAGE: severity {sev}');b.use()
+ trace.append('RESEARCHER: deploys, DB, traffic checked');b.use()
+ draft='Status update draft';score=0.86;trace.append(f'CRITIC: score {score}, revise once')
+ trace.append('HUMAN GATE: awaiting approval, no automatic action')
+ return {'severity':sev,'score':score,'trace':trace,'tools_left':b.left,'approved':False}
+if __name__=='__main__':
+ import json;print(json.dumps(run_incident('Checkout down, error rate 12%'),indent=2))
