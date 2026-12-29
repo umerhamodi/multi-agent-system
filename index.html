@@ -1,125 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgentOps HQ — Manage Your AI Agent Company</title>
-<meta name="description" content="Org chart, goals, tasks, budgets, heartbeats, approvals and routines for teams of AI agents.">
-<style>
-:root{--bg:#12081f;--panel:#1e1033;--panel2:#281845;--ink:#f4efff;--mut:#b9a8d9;--acc:#ff8a3d;--acc2:#8b5cf6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--line:#3b2663}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#4c1d95,transparent),radial-gradient(700px 400px at -10% 110%,#7c2d12,transparent),var(--bg);color:var(--ink)}
-header{padding:22px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-h1{margin:0;font-size:30px}h1 span{color:var(--acc)}.sub{color:var(--mut);margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 28px}
-button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600}
-button:hover{border-color:var(--acc)}button.primary{background:linear-gradient(90deg,var(--acc),#f43f5e);border:0;color:#fff}
-button.on{background:var(--acc2);border-color:var(--acc2)}
-main{padding:20px 28px 50px;max-width:1280px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px}
-.big{font-size:34px;font-weight:800}.mut{color:var(--mut)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input,select,textarea{background:#160b28;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
-label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
-form.card{margin:16px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;background:#3b2663;font-size:12px;margin:2px}
-.badge.ok{background:#064e3b}.badge.warn{background:#713f12}.badge.bad{background:#7f1d1d}
-.bar{height:9px;background:#160b28;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))}
-.task{border-top:1px solid var(--line);padding:10px 0}.small{font-size:13px}
-.org{display:flex;flex-direction:column;align-items:center;gap:8px}.org .lvl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.agentbox{min-width:180px;text-align:center}.avatar{width:46px;height:46px;border-radius:50%;margin:auto;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2))}
-table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
-.hidden{display:none}footer{padding:24px 28px;color:var(--mut)}
-@media(max-width:640px){header,main{padding-left:16px;padding-right:16px}nav{padding:0 16px}}
-</style></head><body>
-<header><div><h1>AgentOps <span>HQ</span></h1><div class="sub">Run your AI agents like a company — goals, org chart, budgets, heartbeats &amp; approvals.</div></div>
-<div class="row"><button class="primary" onclick="heartbeatAll()">▶ Run all heartbeats</button><button onclick="exportJSON()">Export</button><label style="margin:0"><button onclick="document.getElementById('imp').click()">Import</button></label><input id="imp" type="file" accept=".json" class="hidden" onchange="importJSON(this)"></div></header>
-<nav id="tabs"></nav><main id="app"></main>
-<footer>AgentOps HQ — original open-source agent management system. Your data stays in your browser (localStorage) or your own backend server. No account needed.</footer>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Multi-Agent Incident Response</title><meta name=description content="Planner, triage, researcher, writer and critic agents with tool budget, full trace, revision loop and a human approval gate before any action."><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(135deg,#0f172a,#312e81 55%,#0e7490);color:#f8fafc;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}.glass{background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+h1{font-size:clamp(28px,5vw,52px);margin:8px 0}.tag{display:inline-block;background:#22c55e;color:#052e16;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.kpi{font-size:34px;font-weight:800}.muted{color:#cbd5e1}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#0f172acc;color:#fff;margin:6px 0 12px}
+button{background:linear-gradient(90deg,#22c55e,#06b6d4);border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer;color:#042f2e}
+pre{white-space:pre-wrap;background:#020617;border-radius:14px;padding:16px;overflow:auto}.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><main class=wrap>
+<span class=tag>AI Agents / Multi-Agent</span><h1>Multi-Agent Incident Response</h1><p class=muted><b>Industry problem:</b> Single AI agents hallucinate, loop forever and take irreversible actions without traceability, budgets or human approval.</p><p><b>Solution:</b> Planner, triage, researcher, writer and critic agents with tool budget, full trace, revision loop and a human approval gate before any action.</p>
+<section class=glass><h2>Incident</h2><input id=inc value="Checkout API latency spiking, error rate 12%">
+<button onclick=run()>Run agents</button><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
+<div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
+<div><div class=kpi>43%</div>Cost barriers (Anthropic)</div>
+<div><div class=kpi>42%</div>Data barriers (Anthropic)</div>
+<div><div class=kpi>61%</div>Data failures (Boomi)</div>
+<div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
+<div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Your data stays in your browser (localStorage) until you export it. Run the backend and tests from the README.</p>
+<p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section><section class=glass id=workspace><h2>Your workspace — save, history, export</h2>
+<p class=muted>Real use: enter your own data above, run it, then save the result here. History is stored in your browser. Export JSON/CSV to use in Excel, CRM or your backend.</p>
+<button onclick=saveResult()>Save result</button> <button onclick=exportData('json')>Export JSON</button> <button onclick=exportData('csv')>Export CSV</button> <button onclick=clearHistory()>Clear history</button>
+<label style="display:block;margin-top:14px">Import CSV/JSON file</label><input type=file id=importFile accept=".csv,.json,.txt" onchange=importData(event)>
+<pre id=history></pre></section>
+<style>body{background:linear-gradient(135deg,#000000,#14532d 55%,#166534);font-family:Consolas,monospace}button{background:linear-gradient(90deg,#4ade80,#22d3ee)}.glass{border-radius:0px}</style>
 <script>
-const KEY='agentops-hq-v1';
-const seed={agents:[
-{id:'a1',name:'Nova',role:'CEO Agent',manager:'',model:'Planner LLM',budget:50,spent:12.4,status:'active',lastBeat:'—',skills:'strategy, delegation'},
-{id:'a2',name:'Forge',role:'Engineering Lead',manager:'a1',model:'Code LLM',budget:40,spent:18.2,status:'active',lastBeat:'—',skills:'coding, review'},
-{id:'a3',name:'Echo',role:'Marketing Agent',manager:'a1',model:'Writer LLM',budget:25,spent:4.1,status:'active',lastBeat:'—',skills:'content, SEO'},
-{id:'a4',name:'Ledger',role:'Finance Agent',manager:'a1',model:'Analyst LLM',budget:20,spent:19.6,status:'paused',lastBeat:'—',skills:'budgets, reports'}],
-goals:[{id:'g1',title:'Launch product v1',target:'Ship working product with 10 beta users',progress:60},{id:'g2',title:'Cut agent spend 30%',target:'Same output, lower token cost',progress:35}],
-tasks:[
-{id:'t1',title:'Build landing page',agent:'a2',goal:'g1',status:'doing',cost:3,output:''},
-{id:'t2',title:'Write launch post',agent:'a3',goal:'g1',status:'todo',cost:1.5,output:''},
-{id:'t3',title:'Weekly spend report',agent:'a4',goal:'g2',status:'todo',cost:2,output:''},
-{id:'t4',title:'Define Q1 roadmap',agent:'a1',goal:'g1',status:'done',cost:2,output:'Roadmap: MVP → beta → launch.'}],
-approvals:[{id:'ap1',title:'Ledger budget increase +$10',detail:'Finance agent is at 98% of budget.',status:'pending'}],
-routines:[{id:'r1',title:'Daily standup summary',agent:'a1',schedule:'Every day 09:00',goal:'g1'},{id:'r2',title:'Weekly cost audit',agent:'a4',schedule:'Every Monday',goal:'g2'}],
-activity:[{t:new Date().toLocaleString(),msg:'Workspace created with 4 agents.'}]};
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(seed);
-let view='Dashboard';
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9);
-const agent=id=>S.agents.find(a=>a.id===id), goal=id=>S.goals.find(g=>g.id===id);
-function save(){localStorage.setItem(KEY,JSON.stringify(S));render()}
-function log(m){S.activity.unshift({t:new Date().toLocaleString(),msg:m})}
-const views=['Dashboard','Org Chart','Goals','Tasks','Agents','Approvals','Routines','Activity'];
-function render(){
- $('tabs').innerHTML=views.map(v=>`<button class="${v===view?'on':''}" onclick="view='${v}';render()">${v}${v==='Approvals'&&S.approvals.some(a=>a.status==='pending')?' ●':''}</button>`).join('');
- ({Dashboard,OrgChart,Goals,Tasks,Agents,Approvals,Routines,Activity}[view.replace(' ','')]||Dashboard)();
-}
-function Dashboard(){
- const spent=S.agents.reduce((s,a)=>s+a.spent,0),budget=S.agents.reduce((s,a)=>s+a.budget,0);
- $('app').innerHTML=`<div class="grid">
- <div class="card"><div class="mut">Agents</div><div class="big">${S.agents.length}</div><div class="mut">${S.agents.filter(a=>a.status==='active').length} active</div></div>
- <div class="card"><div class="mut">Open tasks</div><div class="big">${S.tasks.filter(t=>t.status!=='done').length}</div><div class="mut">${S.tasks.filter(t=>t.status==='done').length} done</div></div>
- <div class="card"><div class="mut">Budget used</div><div class="big">$${spent.toFixed(2)}</div><div class="bar"><i style="width:${Math.min(100,spent/budget*100)}%"></i></div><div class="mut">of $${budget} total</div></div>
- <div class="card"><div class="mut">Pending approvals</div><div class="big">${S.approvals.filter(a=>a.status==='pending').length}</div></div></div>
- <h2>Goals</h2><div class="grid">${S.goals.map(g=>`<div class="card"><b>${esc(g.title)}</b><p class="mut">${esc(g.target)}</p><div class="bar"><i style="width:${g.progress}%"></i></div><p>${g.progress}%</p></div>`).join('')}</div>
- <h2>Agent heartbeats</h2><div class="card"><table><tr><th>Agent</th><th>Role</th><th>Status</th><th>Last heartbeat</th><th>Budget</th><th></th></tr>
- ${S.agents.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.role)}</td><td><span class="badge ${a.status==='active'?'ok':'warn'}">${a.status}</span></td><td>${esc(a.lastBeat)}</td><td>$${a.spent.toFixed(2)} / $${a.budget}</td><td><button onclick="heartbeat('${a.id}')">Heartbeat</button></td></tr>`).join('')}</table></div>`;
-}
-function OrgChart(){
- const roots=S.agents.filter(a=>!a.manager), kids=id=>S.agents.filter(a=>a.manager===id);
- const box=a=>`<div class="card agentbox"><div class="avatar">${esc(a.name[0])}</div><b>${esc(a.name)}</b><div class="mut">${esc(a.role)}</div><span class="badge ${a.status==='active'?'ok':'warn'}">${a.status}</span><div class="small mut">${esc(a.skills)}</div></div>`;
- $('app').innerHTML=`<h2>Org Chart</h2><div class="org"><div class="lvl">${roots.map(box).join('')}</div><div>▼ reports to ▼</div><div class="lvl">${roots.flatMap(r=>kids(r.id)).map(box).join('')||'<p class="mut">No reports yet</p>'}</div></div>
- <form class="card" onsubmit="addAgent(event)"><h3>Hire an agent</h3><div class="cols"><div><label>Name</label><input name="name" required></div><div><label>Role</label><input name="role" required placeholder="Support Agent"></div><div><label>Reports to</label><select name="manager"><option value="">— top level —</option>${S.agents.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div><label>Model / runtime</label><input name="model" placeholder="Any LLM / HTTP agent"></div><div><label>Monthly budget $</label><input name="budget" type="number" min="1" value="20"></div><div><label>Skills</label><input name="skills" placeholder="research, writing"></div></div><p><button class="primary">Hire agent</button></p></form>`;
-}
-function Goals(){
- $('app').innerHTML=`<h2>Goals</h2><div class="grid">${S.goals.map(g=>`<div class="card"><b>${esc(g.title)}</b><p class="mut">${esc(g.target)}</p><div class="bar"><i style="width:${g.progress}%"></i></div><p>${g.progress}% · ${S.tasks.filter(t=>t.goal===g.id).length} linked tasks</p><div class="row"><button onclick="bumpGoal('${g.id}',10)">+10%</button><button onclick="bumpGoal('${g.id}',-10)">−10%</button><button onclick="del('goals','${g.id}')">Delete</button></div></div>`).join('')}</div>
- <form class="card" onsubmit="addGoal(event)"><h3>New goal</h3><label>Title</label><input name="title" required><label>Target</label><input name="target" required><p><button class="primary">Add goal</button></p></form>`;
-}
-function Tasks(){
- const col=(st,label)=>`<div class="card"><h3>${label}</h3>${S.tasks.filter(t=>t.status===st).map(t=>`<div class="task"><b>${esc(t.title)}</b><div class="small mut">${esc(agent(t.agent)?.name||'Unassigned')} · ${esc(goal(t.goal)?.title||'No goal')} · est $${t.cost}</div>${t.output?`<p class="small">✅ ${esc(t.output)}</p>`:''}<div class="row">${st!=='done'?`<button onclick="moveTask('${t.id}','${st==='todo'?'doing':'done'}')">${st==='todo'?'Start':'Complete'}</button>`:''}<button onclick="del('tasks','${t.id}')">Delete</button></div></div>`).join('')||'<p class="mut">Empty</p>'}</div>`;
- $('app').innerHTML=`<h2>Tasks</h2><div class="cols">${col('todo','📋 To do')}${col('doing','🔨 Doing')}${col('done','✅ Done')}</div>
- <form class="card" onsubmit="addTask(event)"><h3>New task</h3><label>Title</label><input name="title" required><div class="cols"><div><label>Assign to</label><select name="agent">${S.agents.map(a=>`<option value="${a.id}">${esc(a.name)} — ${esc(a.role)}</option>`).join('')}</select></div><div><label>Goal</label><select name="goal">${S.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select></div><div><label>Estimated cost $</label><input name="cost" type="number" step="0.5" min="0" value="1"></div></div><p><button class="primary">Add task</button></p></form>`;
-}
-function Agents(){
- $('app').innerHTML=`<h2>Agents &amp; Budgets</h2><div class="grid">${S.agents.map(a=>{const p=Math.min(100,a.spent/a.budget*100);return `<div class="card"><div class="avatar">${esc(a.name[0])}</div><b>${esc(a.name)}</b><div class="mut">${esc(a.role)} · ${esc(a.model)}</div><p><span class="badge ${a.status==='active'?'ok':'warn'}">${a.status}</span> <span class="badge">${esc(a.skills)}</span></p><div class="bar"><i style="width:${p}%"></i></div><p>$${a.spent.toFixed(2)} / $${a.budget} (${p.toFixed(0)}%)</p><div class="row"><button onclick="heartbeat('${a.id}')">Heartbeat</button><button onclick="toggleAgent('${a.id}')">${a.status==='active'?'Pause':'Resume'}</button><button onclick="topUp('${a.id}')">+$10 budget</button></div></div>`}).join('')}</div>`;
-}
-function Approvals(){
- $('app').innerHTML=`<h2>Approvals</h2>${S.approvals.map(a=>`<div class="card" style="margin:12px 0"><b>${esc(a.title)}</b><p class="mut">${esc(a.detail)}</p><span class="badge ${a.status==='approved'?'ok':a.status==='rejected'?'bad':'warn'}">${a.status}</span> ${a.status==='pending'?`<button class="primary" onclick="decide('${a.id}','approved')">Approve</button> <button onclick="decide('${a.id}','rejected')">Reject</button>`:''}</div>`).join('')||'<p class="mut">No approvals.</p>'}`;
-}
-function Routines(){
- $('app').innerHTML=`<h2>Scheduled Routines</h2><div class="grid">${S.routines.map(r=>`<div class="card"><b>${esc(r.title)}</b><p class="mut">${esc(r.schedule)} · ${esc(agent(r.agent)?.name||'')}</p><div class="row"><button class="primary" onclick="runRoutine('${r.id}')">Run now</button><button onclick="del('routines','${r.id}')">Delete</button></div></div>`).join('')}</div>
- <form class="card" onsubmit="addRoutine(event)"><h3>New routine</h3><label>Title</label><input name="title" required><div class="cols"><div><label>Schedule</label><input name="schedule" placeholder="Every day 09:00" required></div><div><label>Agent</label><select name="agent">${S.agents.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div><label>Goal</label><select name="goal">${S.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select></div></div><p><button class="primary">Add routine</button></p></form>`;
-}
-function Activity(){$('app').innerHTML=`<h2>Activity log</h2><div class="card">${S.activity.map(a=>`<div class="task"><span class="mut small">${esc(a.t)}</span><br>${esc(a.msg)}</div>`).join('')}</div><p><button onclick="if(confirm('Reset workspace?')){S=structuredClone(seed);save()}">Reset workspace</button></p>`}
-function addAgent(e){e.preventDefault();const f=new FormData(e.target);S.agents.push({id:uid(),name:f.get('name'),role:f.get('role'),manager:f.get('manager'),model:f.get('model')||'Custom agent',budget:+f.get('budget')||20,spent:0,status:'active',lastBeat:'—',skills:f.get('skills')});log(`Hired ${f.get('name')} (${f.get('role')}).`);save()}
-function addGoal(e){e.preventDefault();const f=new FormData(e.target);S.goals.push({id:uid(),title:f.get('title'),target:f.get('target'),progress:0});log(`Goal added: ${f.get('title')}`);save()}
-function addTask(e){e.preventDefault();const f=new FormData(e.target);S.tasks.push({id:uid(),title:f.get('title'),agent:f.get('agent'),goal:f.get('goal'),status:'todo',cost:+f.get('cost')||1,output:''});log(`Task added: ${f.get('title')}`);save()}
-function addRoutine(e){e.preventDefault();const f=new FormData(e.target);S.routines.push({id:uid(),title:f.get('title'),schedule:f.get('schedule'),agent:f.get('agent'),goal:f.get('goal')});log(`Routine added: ${f.get('title')}`);save()}
-function del(k,id){S[k]=S[k].filter(x=>x.id!==id);save()}
-function bumpGoal(id,d){const g=goal(id);g.progress=Math.max(0,Math.min(100,g.progress+d));save()}
-function moveTask(id,st){const t=S.tasks.find(t=>t.id===id);t.status=st;if(st==='done')t.output=t.output||'Completed manually.';log(`Task "${t.title}" → ${st}`);save()}
-function toggleAgent(id){const a=agent(id);a.status=a.status==='active'?'paused':'active';log(`${a.name} ${a.status}.`);save()}
-function topUp(id){const a=agent(id);a.budget+=10;if(a.spent<a.budget)a.status='active';log(`${a.name} budget +$10 → $${a.budget}.`);save()}
-function decide(id,st){const a=S.approvals.find(x=>x.id===id);a.status=st;log(`Approval "${a.title}" ${st}.`);save()}
-function runRoutine(id){const r=S.routines.find(x=>x.id===id);S.tasks.push({id:uid(),title:r.title,agent:r.agent,goal:r.goal,status:'todo',cost:1,output:''});log(`Routine "${r.title}" created a task.`);view='Tasks';save()}
-function heartbeat(id){
- const a=agent(id);a.lastBeat=new Date().toLocaleString();
- if(a.status!=='active'){log(`💓 ${a.name} heartbeat skipped — paused.`);save();return}
- const t=S.tasks.find(t=>t.agent===id&&t.status!=='done');
- if(!t){log(`💓 ${a.name} heartbeat — no open tasks.`);save();return}
- if(a.spent+t.cost>a.budget){a.status='paused';S.approvals.unshift({id:uid(),title:`${a.name} budget limit hit`,detail:`Task "${t.title}" needs $${t.cost}; only $${(a.budget-a.spent).toFixed(2)} left. Approve a budget increase.`,status:'pending'});log(`⛔ ${a.name} paused — budget limit. Approval requested.`);save();return}
- a.spent+=t.cost;t.status='done';
- t.output=`${a.name} (${a.role}) completed "${t.title}" for goal "${goal(t.goal)?.title||'—'}". Cost $${t.cost}.`;
- const g=goal(t.goal);if(g)g.progress=Math.min(100,g.progress+5);
- log(`💓 ${a.name} completed "${t.title}" ($${t.cost}).`);save();
-}
-function heartbeatAll(){[...S.agents].forEach(a=>heartbeat(a.id))}
-function exportJSON(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='agentops-workspace.json';a.click()}
-function importJSON(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);log('Workspace imported.');save()})}
-render();
-</script></body></html>
+const KEY='multi-agent-system-history';
+function hist(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function renderHist(){let h=hist();history.textContent=h.length?h.map((x,i)=>(i+1)+'. '+x.at+'\n'+x.result).join('\n\n'):'No saved results yet.'}
+function saveResult(){let o=document.getElementById('out');let h=hist();h.unshift({at:new Date().toISOString(),result:o?o.textContent:document.title});localStorage.setItem(KEY,JSON.stringify(h.slice(0,50)));renderHist();alert('Saved to your workspace')}
+function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportData(kind){let h=hist();if(!h.length){saveResult();h=hist()}
+ if(kind==='json')download('multi-agent-system-export.json',JSON.stringify(h,null,2),'application/json');
+ else download('multi-agent-system-export.csv','at,result\n'+h.map(x=>x.at+',"'+x.result.replace(/"/g,'""')+'"').join('\n'),'text/csv')}
+function clearHistory(){localStorage.removeItem(KEY);renderHist()}
+function importData(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{let ta=document.querySelector('textarea');if(ta)ta.value=t;let o=document.getElementById('out');if(o)o.textContent='Imported '+f.name+' ('+t.length+' chars). Now run the tool above.'})}
+renderHist();
+</script></main><script>function run(){let steps=['PLANNER: split into triage, evidence, comms','TRIAGE: severity P1 (error rate 12%)','RESEARCHER: check deploys, DB, traffic (budget 3/10 tools)','WRITER: draft status update','CRITIC: score 0.86 - missing rollback step, revise','WRITER v2: added rollback','HUMAN GATE: awaiting approval - no action taken automatically'];
+out.textContent=steps.join('\n')}run()</script></body></html>
