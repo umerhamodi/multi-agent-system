@@ -9,6 +9,13 @@ pre{white-space:pre-wrap;background:#020617;border-radius:14px;padding:16px;over
 table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><main class=wrap>
 <span class=tag>AI Agents / Multi-Agent</span><h1>Multi-Agent Incident Response</h1><p class=muted><b>Industry problem:</b> Single AI agents hallucinate, loop forever and take irreversible actions without traceability, budgets or human approval.</p><p><b>Solution:</b> Planner, triage, researcher, writer and critic agents with tool budget, full trace, revision loop and a human approval gate before any action.</p>
 <section class=glass><h2>Incident</h2><input id=inc value="Checkout API latency spiking, error rate 12%">
-<button onclick=run()>Run agents</button><pre id=out></pre></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
+<button onclick=run()>Run agents</button><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
+<div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
+<div><div class=kpi>43%</div>Cost barriers (Anthropic)</div>
+<div><div class=kpi>42%</div>Data barriers (Anthropic)</div>
+<div><div class=kpi>61%</div>Data failures (Boomi)</div>
+<div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
+<div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
 <p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>function run(){let steps=['PLANNER: split into triage, evidence, comms','TRIAGE: severity P1 (error rate 12%)','RESEARCHER: check deploys, DB, traffic (budget 3/10 tools)','WRITER: draft status update','CRITIC: score 0.86 - missing rollback step, revise','WRITER v2: added rollback','HUMAN GATE: awaiting approval - no action taken automatically'];
 out.textContent=steps.join('\n')}run()</script></body></html>
